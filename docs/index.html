@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Secret Santa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#b3202c;--deep:#8c1420;--paper:#fff6e6;--ink:#2b1512;--pine:#14533f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--red);color:var(--paper);font:500 17px/1.5 Mali,"Trebuchet MS",sans-serif}
+main{max-width:980px;margin:auto;padding:clamp(32px,7vw,72px) 20px}
+h1{font-size:clamp(36px,7vw,52px);line-height:1.05;margin:0 0 10px;overflow-wrap:anywhere}
+p{margin:0}
+#names{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:44px 22px}
+button{font:inherit;cursor:pointer;border:0;color:var(--ink);min-height:48px}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* a gift tag: cut corners, a hole, and a string */
+.tag{position:relative;width:100%;filter:drop-shadow(0 6px 0 var(--deep));background:none;padding:0;transition:transform .15s}
+.tag:hover{transform:translateY(-4px) rotate(-1deg)}
+.tag span{display:grid;place-items:center;min-height:150px;padding:48px 12px 18px;background:radial-gradient(circle at 50% 26px,var(--red) 8px,var(--paper) 9px);clip-path:polygon(26% 0,74% 0,100% 24%,100% 100%,0 100%,0 24%);font-weight:700;font-size:23px;line-height:1.15;overflow-wrap:anywhere}
+.tag::before{content:"";position:absolute;left:50%;top:-26px;width:3px;height:50px;background:var(--paper);z-index:1}
+dialog{width:min(420px,calc(100vw - 32px));border:0;border-radius:10px;padding:32px 24px 24px;background:var(--paper);color:var(--ink);text-align:center}
+dialog::backdrop{background:#3d060ce0}
+svg{width:170px;height:170px;display:block;margin:14px auto 12px;overflow:visible}
+#lid{transition:transform .5s;transform-origin:150px 60px}
+.open #lid{transform:translateY(-14px) rotate(9deg)}
+#who{font-size:clamp(32px,9vw,44px);font-weight:700;line-height:1.1;color:var(--red);margin:6px 0 10px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.row button{flex:1 1 140px;border-radius:8px;padding:10px 14px;font-weight:700;background:#ead9bd}
+#yes{background:var(--pine);color:#fff}
+dialog button:focus-visible{outline-color:var(--ink)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<h1 id="title"></h1>
+<p>Find your name and tap your tag to see who you are buying for.</p>
+<ul id="names"></ul>
+</main>
+<dialog id="box" aria-labelledby="ask">
+<svg viewBox="0 0 170 170" aria-hidden="true">
+<path fill="#b3202c" d="M22 72h126v88H22z"/><path fill="#8c1420" d="M112 72h36v88h-36z"/><path fill="#14533f" d="M74 72h22v88H74z"/>
+<g id="lid"><path fill="#cf3440" d="M14 48h142v28H14z"/><path fill="#1b6b52" d="M74 48h22v28H74z"/>
+<path fill="none" stroke="#14533f" stroke-width="10" stroke-linejoin="round" d="M85 46C60 4 28 22 46 38c9 8 26 8 39 8 13 0 30 0 39-8 18-16-14-34-39 8z"/></g>
+</svg>
+<p id="ask"></p>
+<div aria-live="polite"><p id="who" hidden></p><p id="note" hidden></p></div>
+<div class="row"><button id="no" type="button">Not me</button><button id="yes" type="button">Yes, show me</button></div>
+</dialog>
+<script>{
+const data={"title":"Secret Santa 2026","note":"Keep it secret until the gifts are opened.","people":[{"name":"Asha","gift":["XgLFeTo=","HWO3FVs="]},{"name":"Ben","gift":["EYOYmZw=","VO/99/0="]},{"name":"Carla","gift":["blEmTLc=","KjRQbJc="]},{"name":"Dev","gift":["f4uUY5U=","Pe76Q7U="]},{"name":"Elena","gift":["bGdCLk8=","KgYwRys="]},{"name":"Farid","gift":["InoNjs4=","Ywll7+4="]}]};
+const $=i=>document.getElementById(i),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const read=([k,v])=>{const key=bytes(k);return new TextDecoder().decode(bytes(v).map((b,i)=>b^key[i])).trim()};
+let me;
+document.title=$('title').textContent=data.title;
+for(const p of data.people){
+  const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span');
+  b.type='button';b.className='tag';s.textContent=p.name;b.append(s);li.append(b);$('names').append(li);
+  b.onclick=()=>{me=p;$('box').classList.remove('open');$('ask').textContent=`Are you ${p.name}?`;
+    $('who').textContent='';$('who').hidden=$('note').hidden=true;$('yes').hidden=false;$('no').textContent='Not me';$('box').showModal()};
+}
+$('yes').onclick=()=>{$('box').classList.add('open');$('ask').textContent=`${me.name}, you are buying for`;
+  $('who').textContent=read(me.gift);$('note').textContent=data.note;$('who').hidden=$('note').hidden=false;$('yes').hidden=true;$('no').textContent='Hide it again';$('no').focus()};
+$('no').onclick=()=>$('box').close();
+$('box').onclose=()=>{$('who').textContent=''};
+}</script></body></html>
