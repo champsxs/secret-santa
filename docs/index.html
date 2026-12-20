@@ -47,7 +47,7 @@ dialog button:focus-visible{outline-color:var(--ink)}
 <div class="row"><button id="no" type="button">Hide it again</button></div>
 </dialog>
 <script>{
-const data={"title":"Secret Santa 2026","note":"Keep it secret until the gifts are opened.","gifts":[["MAtcEyseBfYUjbJk","dnSNBe0LtWy7NKcml51k1v/3g2TfjfNIz/2LAMXJ/MxxfxxuCn9a5BSIF31g"],["R3Xn23Zv8cdPaYgL","ykf0IreEhpbP33qy2Q+AZYOSFvU/HFK877vTY8KixpeUIMfWT1Z7tM/gWaex"],["gV/WRBkwOnXyQ0yh","c7yOlzHlYfuYt+9mjMZ/8LD2LBDqbd8uHLwnv2VmNgIIEUBWlyKykUy1zmD2"],["qhmR4Sv2lzKCFqac","EBNKKBu4VQDl1PkIXS/gn7ZxXhBeSKOD7sls4nwZ7AkZ2KWNmjipHO8tBPoR"],["rXAg9aAIV8xl0gES","3gCEptGsFYWUJSe0JgiJUHp/oytsntopinMTFkSTd/2+oCrJbgG0+8ps2cut"],["uEo/NBc54bef5Xtm","vmd8hp32eqQRnZRdFMefR5DcBvmw9nCiPKfePMXiYe4sHy39Bd+QKVTwEk4W"]]};
+const data={"title":"Secret Santa 2026","note":"Keep it secret until the gifts are opened.","gifts":[["0j0dz6jjgkG13YDm","drELtlHDA4ePnS+o0l56ppdko45jFGmMi8m7VCt8eZw1qEnBVSVnapPV/3hjbb0mz6g="],["4AwkdTA1yOFwIeq2","ObK+KckXfzsHqnjyxaEZLunwoLvdHLKSiFocoLqd7cS24YlkB/8LVxrmaGtcsx1QODg="],["8qOjp7AUYkUHodCF","mgDaKQpErx1an+fSDv3xmoxEzeARWxApHw3d5vkV8QExXK9aJSM9Ot4z6NTZoMIpYrQ="],["aLnweVC1Xctu2fyG","ywrysGd5ZClx2jJi0fgsOCbhBOBtAhbhW02lnCewiebrJec289Z5FCNXJD88kzNMr40="],["qdQWo4Z4m5ZSMjk7","a6WNHLDARo8IbL/9DmMedMpCxtYoFP+XxjcHL/fwbYso/6o2ZT+TuznIUKHeIp2+TA0="],["tJb/iLQEQJoXCA+A","bw4BnmXcGfqC2zDse1X21BT70VHrk1mcvqx4hzvHxheRbqY/sS0JRLp+84MmVjs/CHM="]]};
 const $=i=>document.getElementById(i),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 document.title=$('title').textContent=data.title;$('note').textContent=data.note;
 // The code after # is the AES key. Only the right one opens an entry, so try each.
