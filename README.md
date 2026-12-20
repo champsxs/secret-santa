@@ -1,7 +1,10 @@
 # Secret Santa
 
-1. Put the names in `config.json`.
-2. Run `node draw.mjs --redraw` to draw and build `docs/index.html`.
+1. Copy `config.example.json` to `config.json` and put the names in it.
+2. Run `node draw.mjs --redraw`. It builds `docs/index.html` and writes `links.txt`.
 3. Commit and push. GitHub Pages serves the `docs` folder of `main`.
+4. Send each person their own link from `links.txt`.
 
-Each redraw changes who everyone gets, so don't redraw after sharing the link.
+`config.json` and `links.txt` stay on your computer. The public page holds only
+encrypted pairs; each link carries the key to one of them. Each redraw makes new
+pairs and new links, so the old links stop working.
